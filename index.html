@@ -20,13 +20,21 @@
   </head>
   <body>
     <div id="root"></div>
-    <script type="module">
-      import { i as React, t as ReactDOMClient } from "./assets/framework-CXnKph_e.js";
-      import App from "./assets/page-BMTNWcwM.js";
-
-      ReactDOMClient.createRoot(document.getElementById("root")).render(
-        React.createElement(App)
-      );
-    </script>
+      <script type="module">
+        import {
+          i as loadReact,
+          t as loadReactDOMClient,
+        } from "./assets/framework-CXnKph_e.js";
+        import App from "./assets/page-BMTNWcwM.js";
+      
+        const React = loadReact();
+        const ReactDOMClient = loadReactDOMClient();
+      
+        ReactDOMClient.hydrateRoot(
+          document.getElementById("root"),
+          React.createElement(App),
+          { onRecoverableError() {} },
+        );
+      </script>
   </body>
 </html>
